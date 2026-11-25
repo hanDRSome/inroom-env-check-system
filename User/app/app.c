@@ -25,6 +25,7 @@ void setup(void) {
     oled_i2c_clear();
 }
 #define SMOKE_threshold_VAL 800
+#define FAN_Min_Temp_Val 15
 
 uint8_t temp, humi, people_state;
 uint8_t fan_speed, fan_mode, fan_blink_flag; // 0-100 0 自动， 1 手动
@@ -90,7 +91,11 @@ void run(void) {
         dht11_flag = 0;
         dht11_read(&temp, &humi);
         if (fan_mode == 0) {
-            fan_speed = (temp - 15) * 10;
+            if(temp - FAN_Min_Temp_Val>0){
+                fan_speed = (temp - FAN_Min_Temp_Val) * 10;
+            }else{
+                fan_speed = 0;
+            }
         }
     }
     // 光强
