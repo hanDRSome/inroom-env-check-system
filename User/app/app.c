@@ -1,4 +1,5 @@
 #include "bh1750.h"
+#include "buzzer.h"
 #include "comm.h"
 #include "dht11.h"
 #include "fan.h"
@@ -20,7 +21,6 @@ void setup(void) {
     led_init();
     timer_init();
     oled_i2c_printf(28, 24, 8, "Loading!");
-
     delay_ms(2000);
     oled_i2c_clear();
 }
@@ -31,7 +31,7 @@ uint8_t temp, humi, people_state;
 uint8_t fan_speed, fan_mode, fan_blink_flag; // 0-100 0 自动， 1 手动
 float smoke_val, light_level;
 uint32_t start_time;
-uint8_t led_flag, led2_blink_flag, led1_mode;
+uint8_t led2_blink_flag, led1_mode, buzzer_flag;
 uint8_t dht11_flag, ren_flag, mq2_flag, bh1750_flag;
 void run(void) {
     // 按键检测
@@ -83,6 +83,11 @@ void run(void) {
         smoke_val = mq_2_read();
         if (smoke_val >= SMOKE_threshold_VAL) {
             led2_blink_flag = 1;
+            buzzer_start();
+            buzzer_flag = 1;
+        } else {
+            buzzer_flag = 0;
+            buzzer_stop();
         }
     }
 
@@ -91,9 +96,9 @@ void run(void) {
         dht11_flag = 0;
         dht11_read(&temp, &humi);
         if (fan_mode == 0) {
-            if(temp - FAN_Min_Temp_Val>0){
+            if (temp - FAN_Min_Temp_Val > 0) {
                 fan_speed = (temp - FAN_Min_Temp_Val) * 10;
-            }else{
+            } else {
                 fan_speed = 0;
             }
         }
@@ -103,11 +108,6 @@ void run(void) {
         light_level = bh1750_read_data() / 1.2f;
     }
 
-    // led更新
-    if (led_flag) {
-        led_flag = 0;
-        led_update();
-    }
     // fan更新
     fan_set_speed(fan_speed);
 
@@ -131,31 +131,37 @@ void run(void) {
     }
 }
 
-uint32_t time_count = 0;
+uint32_t Count = 0;
 void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim) {
-    if (htim->Instance == TIM2) {
-        time_count = (time_count + 1) % 10000; // 0-10s
-        if (!(time_count % 200)) {
+    if (htim->Instance == TIM1) {
+        Count++;
+        Count %= 8;
+        if (Count % 2 == 0) { // 200ms
             mq2_flag = 1;
             bh1750_flag = 1;
-            led_flag = 1;
+            led_update();
             ren_flag = 1;
+            dht11_flag = 1;
             leds[3].state = !leds[3].state;
         }
-        if (!(time_count % 2000)) {
-            dht11_flag = 1;
-        }
         if (fan_mode) {
-            if (!(time_count % 500)) {
+            if (!(Count % 5)) {
                 fan_blink_flag = !fan_blink_flag;
             }
         }
         if (led2_blink_flag) {
-            if (time_count % 200 == 0) {
+            if (Count % 2 == 0) {
                 leds[1].state = !leds[1].state;
             }
         } else {
             leds[1].state = OFF;
+        }
+        if (buzzer_flag) {
+            if (Count % 4 == 0) {
+                buzzer_set(1200, 25);
+            } else {
+                buzzer_set(0, 0);
+            }
         }
         key_tick();
     }

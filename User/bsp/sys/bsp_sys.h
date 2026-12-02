@@ -20,4 +20,6 @@ typedef struct {
 #define timer_start(htimp) HAL_TIM_Base_Start_IT(htimp)
 
 #define pwm_start(htim,channel)  HAL_TIM_PWM_Start(htim,channel)
+#define pwm_stop(htim,channel)  HAL_TIM_PWM_Stop(htim,channel)
+#define pwm_freq_set(htim,period)     __HAL_TIM_SET_AUTORELOAD(htim, period - 1)
 #define pwm_compare_set(htim,channel,duty,period) __HAL_TIM_SetCompare(htim,channel,(uint32_t)(duty*period))

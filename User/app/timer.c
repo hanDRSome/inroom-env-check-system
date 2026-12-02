@@ -2,7 +2,7 @@
 
 
 void timer_init(){
-    timer_start(&htim2);  // 启动定时器并使能更新中断
+    timer_start(&htim1);  // 启动定时器并使能更新中断
 }
 
 
