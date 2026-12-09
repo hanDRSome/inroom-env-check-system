@@ -57,8 +57,8 @@ void MX_GPIO_Init(void)
   HAL_GPIO_WritePin(dht11_onewire_GPIO_Port, dht11_onewire_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(GPIOB, bh1750_scl_Pin|bh1750_sda_Pin|oled_i2c_scl_Pin|oled_i2c_sda_Pin
-                          |GPIO_PIN_6|GPIO_PIN_7|GPIO_PIN_8|GPIO_PIN_9, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(GPIOB, bh1750_scl_Pin|bh1750_sda_Pin|oled_sda_Pin|oled_scl_Pin
+                          |GPIO_PIN_8|GPIO_PIN_9, GPIO_PIN_RESET);
 
   /*Configure GPIO pin : L0_Pin */
   GPIO_InitStruct.Pin = L0_Pin;
@@ -80,8 +80,8 @@ void MX_GPIO_Init(void)
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
   HAL_GPIO_Init(dht11_onewire_GPIO_Port, &GPIO_InitStruct);
 
-  /*Configure GPIO pins : bh1750_scl_Pin bh1750_sda_Pin oled_i2c_scl_Pin oled_i2c_sda_Pin */
-  GPIO_InitStruct.Pin = bh1750_scl_Pin|bh1750_sda_Pin|oled_i2c_scl_Pin|oled_i2c_sda_Pin;
+  /*Configure GPIO pins : bh1750_scl_Pin bh1750_sda_Pin oled_sda_Pin oled_scl_Pin */
+  GPIO_InitStruct.Pin = bh1750_scl_Pin|bh1750_sda_Pin|oled_sda_Pin|oled_scl_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_OD;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
@@ -99,8 +99,8 @@ void MX_GPIO_Init(void)
   GPIO_InitStruct.Pull = GPIO_PULLUP;
   HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
 
-  /*Configure GPIO pins : PB6 PB7 PB8 PB9 */
-  GPIO_InitStruct.Pin = GPIO_PIN_6|GPIO_PIN_7|GPIO_PIN_8|GPIO_PIN_9;
+  /*Configure GPIO pins : PB8 PB9 */
+  GPIO_InitStruct.Pin = GPIO_PIN_8|GPIO_PIN_9;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;

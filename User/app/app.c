@@ -142,7 +142,7 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim) {
             led_update();
             ren_flag = 1;
             dht11_flag = 1;
-            leds[3].state = !leds[3].state;
+            leds[1].state = !leds[1].state;
         }
         if (fan_mode) {
             if (!(Count % 5)) {

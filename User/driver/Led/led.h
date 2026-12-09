@@ -11,7 +11,7 @@ typedef struct {
     LED_STATE state;
 } led_t;
 
-#define LED_NUM (4)
+#define LED_NUM (2)
 extern led_t leds[LED_NUM];
 void led_init();
 void led_update();

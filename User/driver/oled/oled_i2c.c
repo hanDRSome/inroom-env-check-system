@@ -2,8 +2,8 @@
 #include "oled_i2c.h"
 
 i2c_t oled_i2c = {
-    {oled_i2c_scl_GPIO_Port,oled_i2c_scl_Pin},
-    {oled_i2c_sda_GPIO_Port,oled_i2c_sda_Pin}
+    {oled_scl_GPIO_Port,oled_scl_Pin},
+    {oled_sda_GPIO_Port,oled_sda_Pin}
 };
 
 
