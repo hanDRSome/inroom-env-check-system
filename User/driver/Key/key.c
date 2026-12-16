@@ -8,20 +8,20 @@ uint8_t key_flag[KEY_NUM] = {0};
 
 key_t keys[KEY_NUM] = {
     {
-        .port = GPIOB,
-        .pin = GPIO_PIN_4,
+        .port = K1_GPIO_Port,
+        .pin = K1_Pin,
     },
     {
-        .port = GPIOB,
-        .pin = GPIO_PIN_5,
+        .port = K2_GPIO_Port,
+        .pin = K2_Pin,
     },
     {
-        .port = GPIOA,
-        .pin = GPIO_PIN_15,
+        .port = K3_GPIO_Port,
+        .pin = K3_Pin,
     },
     {
-        .port = GPIOB,
-        .pin = GPIO_PIN_3,
+        .port = K4_GPIO_Port,
+        .pin = K4_Pin,
     },
 };
 

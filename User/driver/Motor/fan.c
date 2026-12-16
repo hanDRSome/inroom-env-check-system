@@ -3,7 +3,7 @@
 
 
 motor_t fan = {
-    .duty = 100,
+    .duty = 0,
     .pwm = {
         .duty_p = &fan.duty,
         .channel = TIM_CHANNEL_1,

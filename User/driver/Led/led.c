@@ -1,8 +1,8 @@
 #include "led.h"
 
 led_t leds[LED_NUM] = {
-    {.port = GPIOB, .pin = GPIO_PIN_6,},
-    {.port = GPIOB, .pin = GPIO_PIN_7,},
+    {.port = L1_GPIO_Port, .pin = L1_Pin,},
+    {.port = L2_GPIO_Port, .pin = L2_Pin,},
 };
 void led_init() {   
 

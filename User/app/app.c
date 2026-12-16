@@ -13,6 +13,8 @@
 void setup(void) {
     oled_i2c_soft_init();
     oled_i2c_clear();
+    oled_i2c_printf(28, 24, 8, "Loading!");
+
     mq_2_init();
     sr501_init();
     dht11_init();
@@ -20,11 +22,11 @@ void setup(void) {
     fan_init();
     led_init();
     timer_init();
-    oled_i2c_printf(28, 24, 8, "Loading!");
+
     delay_ms(2000);
     oled_i2c_clear();
 }
-#define SMOKE_threshold_VAL 800
+#define SMOKE_threshold_VAL 0.7
 #define FAN_Min_Temp_Val 15
 
 uint8_t temp, humi, people_state;
@@ -33,15 +35,17 @@ float smoke_val, light_level;
 uint32_t start_time;
 uint8_t led2_blink_flag, led1_mode, buzzer_flag;
 uint8_t dht11_flag, ren_flag, mq2_flag, bh1750_flag;
+
 void run(void) {
+
     // 按键检测
-    if (key_check(KEY_2, KEY_SINGLE)) {
+    if (key_check(KEY_1, KEY_SINGLE)) {
         fan_mode = !fan_mode;
         led1_mode = !led1_mode;
         leds[0].state = ON;
     }
     if (led1_mode) {
-        if (key_check(KEY_5, KEY_SINGLE)) {
+        if (key_check(KEY_2, KEY_SINGLE)) {
             leds[0].state = !leds[0].state;
         }
     }
@@ -86,6 +90,7 @@ void run(void) {
             buzzer_start();
             buzzer_flag = 1;
         } else {
+            led2_blink_flag = 0;
             buzzer_flag = 0;
             buzzer_stop();
         }
@@ -135,8 +140,8 @@ uint32_t Count = 0;
 void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim) {
     if (htim->Instance == TIM1) {
         Count++;
-        Count %= 8;
-        if (Count % 2 == 0) { // 200ms
+        Count %= 500;
+        if (Count % 200 == 0) { // 200ms
             mq2_flag = 1;
             bh1750_flag = 1;
             led_update();

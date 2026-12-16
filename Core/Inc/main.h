@@ -69,10 +69,22 @@ void Error_Handler(void);
 #define bh1750_scl_GPIO_Port GPIOB
 #define bh1750_sda_Pin GPIO_PIN_1
 #define bh1750_sda_GPIO_Port GPIOB
+#define K4_Pin GPIO_PIN_15
+#define K4_GPIO_Port GPIOA
+#define K3_Pin GPIO_PIN_3
+#define K3_GPIO_Port GPIOB
+#define K2_Pin GPIO_PIN_4
+#define K2_GPIO_Port GPIOB
+#define K1_Pin GPIO_PIN_5
+#define K1_GPIO_Port GPIOB
 #define oled_sda_Pin GPIO_PIN_6
 #define oled_sda_GPIO_Port GPIOB
 #define oled_scl_Pin GPIO_PIN_7
 #define oled_scl_GPIO_Port GPIOB
+#define L2_Pin GPIO_PIN_8
+#define L2_GPIO_Port GPIOB
+#define L1_Pin GPIO_PIN_9
+#define L1_GPIO_Port GPIOB
 
 /* USER CODE BEGIN Private defines */
 
