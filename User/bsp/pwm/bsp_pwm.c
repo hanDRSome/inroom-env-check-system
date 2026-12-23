@@ -10,7 +10,7 @@ void pwm_init(pwm_t *pwm) {
 }
 void pwm_end(pwm_t *pwm) { pwm_stop(pwm->htim, pwm->channel); }
 void pwm_set_freq(pwm_t *pwm, uint32_t freq) {
-    pwm->period = SystemCoreClock / pwm->htim->Init.Prescaler / freq;
+    pwm->period = SystemCoreClock / (pwm->htim->Init.Prescaler+1) / freq;
     pwm_freq_set(pwm->htim, pwm->period);
 }
 

@@ -57,8 +57,10 @@ void MX_GPIO_Init(void)
   HAL_GPIO_WritePin(dht11_onewire_GPIO_Port, dht11_onewire_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(GPIOB, bh1750_scl_Pin|bh1750_sda_Pin|oled_sda_Pin|oled_scl_Pin
-                          |L2_Pin|L1_Pin, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(GPIOB, bh1750_scl_Pin|bh1750_sda_Pin|oled_sda_Pin|oled_scl_Pin, GPIO_PIN_RESET);
+
+  /*Configure GPIO pin Output Level */
+  HAL_GPIO_WritePin(GPIOB, L2_Pin|L1_Pin, GPIO_PIN_SET);
 
   /*Configure GPIO pin : L0_Pin */
   GPIO_InitStruct.Pin = L0_Pin;

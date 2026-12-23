@@ -2,7 +2,7 @@
 #include "bsp_sys.h"
 
 typedef enum {
-    OFF,ON
+    ON,OFF
 }LED_STATE;
 
 typedef struct {
